@@ -1,0 +1,275 @@
+/* ───────── Clinic Hero ───────── */
+.clinic-hero {
+    height: 380px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.clinic-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 52, 48, 0.95) 0%, rgba(0, 52, 48, 0.4) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--sp-12);
+}
+
+.clinic-hero-content {
+    color: white;
+    max-width: 800px;
+}
+
+.clinic-hero-content h1 {
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    margin-bottom: var(--sp-4);
+    letter-spacing: -0.02em;
+}
+
+.clinic-hero-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-6);
+    margin-bottom: var(--sp-4);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.clinic-hero-info span {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.clinic-hero-rating {
+    color: var(--accent-400) !important;
+    font-weight: 600;
+}
+
+.clinic-hero-desc {
+    font-size: var(--text-base);
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* ───────── Content ───────── */
+.clinic-detail-content {
+    padding: var(--sp-12) 0 var(--sp-24);
+}
+
+/* Section Header */
+.clinic-doctors-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-8);
+}
+
+.clinic-doctors-header h2 {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--slate-900);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+}
+
+/* ───────── Doctor Full Cards ───────── */
+.doctor-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+}
+
+.doctor-full-card {
+    padding: 0;
+    overflow: hidden;
+    transition: all var(--duration-normal);
+}
+
+.doctor-full-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-200);
+}
+
+/* Doctor Info Top */
+.doctor-full-top {
+    display: flex;
+    gap: var(--sp-5);
+    align-items: center;
+    padding: var(--sp-6);
+}
+
+.doctor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 3px solid var(--primary-50);
+    flex-shrink: 0;
+}
+
+.doctor-info {
+    flex: 1;
+}
+
+.doctor-info h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--slate-800);
+    margin-bottom: var(--sp-2);
+}
+
+.doctor-days {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-xs);
+    color: var(--slate-500);
+    margin-top: var(--sp-3);
+}
+
+/* ───────── Live Token Section (per doctor) ───────── */
+.doctor-live-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    padding: var(--sp-5) var(--sp-6);
+    background: linear-gradient(135deg, var(--primary-50), #e6faf5);
+    border-top: 1px solid var(--primary-100);
+    border-bottom: 1px solid var(--primary-100);
+}
+
+.doctor-live-left {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+}
+
+.doctor-live-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.doctor-live-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--primary-700);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.doctor-live-token-num {
+    font-size: var(--text-3xl);
+    font-weight: 900;
+    color: var(--primary-700);
+    letter-spacing: 0.02em;
+}
+
+.doctor-live-stats {
+    display: flex;
+    gap: var(--sp-6);
+}
+
+.doctor-live-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    color: var(--slate-600);
+}
+
+.doctor-live-stat strong {
+    color: var(--slate-800);
+}
+
+.doctor-live-stat svg {
+    color: var(--primary-500);
+}
+
+/* Inactive state */
+.doctor-live-inactive {
+    justify-content: center;
+    background: var(--slate-50);
+    border-color: var(--slate-100);
+}
+
+.doctor-live-inactive-text {
+    font-size: var(--text-sm);
+    color: var(--slate-400);
+    font-style: italic;
+}
+
+/* ───────── Action Buttons (per doctor) ───────── */
+.doctor-full-actions {
+    display: flex;
+    gap: var(--sp-3);
+    padding: var(--sp-5) var(--sp-6);
+}
+
+.doctor-action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--text-sm);
+    border-radius: var(--radius-xl);
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 968px) {
+    .clinic-hero {
+        height: 300px;
+    }
+
+    .clinic-hero-overlay {
+        padding-bottom: var(--sp-6);
+    }
+
+    .clinic-hero-content h1 {
+        font-size: var(--text-2xl);
+    }
+
+    .clinic-doctors-header {
+        flex-direction: column;
+        gap: var(--sp-4);
+        align-items: flex-start;
+    }
+
+    .doctor-live-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sp-4);
+    }
+
+    .doctor-live-stats {
+        flex-wrap: wrap;
+        gap: var(--sp-4);
+    }
+}
+
+@media (max-width: 600px) {
+    .doctor-full-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .doctor-avatar {
+        width: 64px;
+        height: 64px;
+    }
+
+    .doctor-full-actions {
+        flex-direction: column;
+    }
+
+    .doctor-action-btn {
+        width: 100%;
+    }
+}

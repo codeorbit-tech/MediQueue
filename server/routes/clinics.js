@@ -1,0 +1,91 @@
+import express from 'express';
+import Clinic from '../models/Clinic.js';
+import Doctor from '../models/Doctor.js';
+import TokenQueue from '../models/TokenQueue.js';
+
+const router = express.Router();
+
+// GET all active clinics
+router.get('/', async (req, res) => {
+    try {
+        const clinics = await Clinic.find({ active: true });
+        res.json(clinics);
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+// GET all clinics (for admin)
+router.get('/all', async (req, res) => {
+    try {
+        const clinics = await Clinic.find();
+        res.json(clinics);
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+// GET single clinic by ID
+router.get('/:id', async (req, res) => {
+    try {
+        const clinic = await Clinic.findById(req.params.id);
+        if (!clinic) return res.status(404).json({ message: 'Clinic not found' });
+        res.json(clinic);
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+// POST new clinic (Admin only - auth middleware to be added later)
+router.post('/', async (req, res) => {
+    try {
+        const clinic = new Clinic(req.body);
+        const createdClinic = await clinic.save();
+        res.status(201).json(createdClinic);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
+
+// PUT update clinic
+router.put('/:id', async (req, res) => {
+    try {
+        const clinic = await Clinic.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        if (!clinic) return res.status(404).json({ message: 'Clinic not found' });
+        res.json(clinic);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
+
+// PATCH toggle clinic active status
+router.patch('/:id/toggle', async (req, res) => {
+    try {
+        const clinic = await Clinic.findById(req.params.id);
+        if (!clinic) return res.status(404).json({ message: 'Clinic not found' });
+        clinic.active = !clinic.active;
+        await clinic.save();
+        res.json(clinic);
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+// DELETE clinic
+router.delete('/:id', async (req, res) => {
+    try {
+        const clinic = await Clinic.findById(req.params.id);
+        if (!clinic) return res.status(404).json({ message: 'Clinic not found' });
+
+        // Also delete associated doctors and their queues
+        await Doctor.deleteMany({ clinicId: clinic._id });
+        await TokenQueue.deleteMany({ clinicId: clinic._id });
+        await clinic.deleteOne();
+
+        res.json({ message: 'Clinic removed' });
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+export default router;

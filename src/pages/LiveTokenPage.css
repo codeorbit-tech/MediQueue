@@ -1,0 +1,405 @@
+/* ───────── Live Token Fullscreen ───────── */
+.live-token-fullscreen {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background */
+.live-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.live-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #001f1c 0%, #003430 25%, #0a5549 50%, #066758 75%, #003430 100%);
+}
+
+.live-bg-circles {
+    position: absolute;
+    inset: 0;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(4, 201, 164, 0.06);
+}
+
+.c1 {
+    width: 500px;
+    height: 500px;
+    top: -100px;
+    right: -100px;
+    animation: floatCircle 20s ease-in-out infinite;
+}
+
+.c2 {
+    width: 350px;
+    height: 350px;
+    bottom: -50px;
+    left: -50px;
+    animation: floatCircle 15s ease-in-out infinite reverse;
+}
+
+.c3 {
+    width: 200px;
+    height: 200px;
+    top: 40%;
+    left: 50%;
+    animation: floatCircle 25s ease-in-out infinite;
+}
+
+@keyframes floatCircle {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(30px, -20px) scale(1.05);
+    }
+
+    50% {
+        transform: translate(-20px, 30px) scale(0.95);
+    }
+
+    75% {
+        transform: translate(15px, 15px) scale(1.02);
+    }
+}
+
+/* Content */
+.live-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--sp-6) var(--sp-6) var(--sp-12);
+}
+
+/* Header */
+.live-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-10);
+    padding: var(--sp-4) var(--sp-6);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+}
+
+.live-header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+}
+
+.live-back-btn {
+    color: rgba(255, 255, 255, 0.6);
+    transition: color var(--duration-fast);
+}
+
+.live-back-btn:hover {
+    color: white;
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: #f87171;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.live-clinic-info {
+    text-align: center;
+    flex: 1;
+}
+
+.live-clinic-info h2 {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: white;
+    margin-bottom: var(--sp-1);
+}
+
+.live-clinic-info p {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.live-time {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+/* ───────── Doctor Grid ───────── */
+.live-doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--sp-6);
+}
+
+.live-doctor-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-2xl);
+    padding: var(--sp-6);
+    backdrop-filter: blur(16px);
+    transition: all 0.3s ease;
+}
+
+.live-doctor-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(4, 201, 164, 0.3);
+    transform: translateY(-2px);
+}
+
+.live-doctor-card.token-change {
+    animation: cardPulse 0.8s ease-out;
+}
+
+@keyframes cardPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(4, 201, 164, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 30px 8px rgba(4, 201, 164, 0.15);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+/* Doctor Header */
+.live-doc-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-6);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.live-doc-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 2px solid rgba(4, 201, 164, 0.4);
+}
+
+.live-doc-header h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: white;
+    margin-bottom: var(--sp-1);
+}
+
+.live-doc-specialty {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    font-size: var(--text-xs);
+    color: var(--primary-300);
+    font-weight: 500;
+}
+
+/* Token Display */
+.live-doc-token {
+    text-align: center;
+    padding: var(--sp-6) 0;
+    position: relative;
+}
+
+.live-doc-token-label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--sp-2);
+}
+
+.live-doc-token-number {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary-300), var(--accent-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.live-doc-pulse-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid rgba(4, 201, 164, 0.15);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulseRing 2.5s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulseRing {
+    0% {
+        width: 80px;
+        height: 80px;
+        opacity: 0.6;
+    }
+
+    100% {
+        width: 160px;
+        height: 160px;
+        opacity: 0;
+    }
+}
+
+/* Stats */
+.live-doc-stats {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--sp-4);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--sp-5);
+}
+
+.live-doc-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.live-doc-stat strong {
+    color: white;
+}
+
+.live-doc-stat svg {
+    color: var(--primary-400);
+}
+
+/* Queue */
+.live-doc-queue {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: var(--sp-4);
+}
+
+.live-doc-queue-label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--sp-3);
+}
+
+.live-doc-queue-items {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+
+.live-queue-badge {
+    background: rgba(4, 201, 164, 0.12);
+    border: 1px solid rgba(4, 201, 164, 0.2);
+    color: var(--primary-300);
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.live-queue-more {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: var(--sp-1) var(--sp-2);
+}
+
+/* Inactive notice */
+.live-inactive {
+    margin-top: var(--sp-8);
+    text-align: center;
+    padding: var(--sp-4) var(--sp-6);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-xl);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.live-inactive p {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.live-inactive-label {
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* Empty state */
+.live-token-empty {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    padding-top: 30vh;
+}
+
+.live-token-empty h2 {
+    font-size: var(--text-2xl);
+    color: rgba(255, 255, 255, 0.6);
+    margin: var(--sp-4) 0 var(--sp-2);
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 768px) {
+    .live-header {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--sp-3);
+    }
+
+    .live-header-left {
+        justify-content: center;
+    }
+
+    .live-doctors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .live-doc-token-number {
+        font-size: 2.8rem;
+    }
+
+    .live-doc-stats {
+        flex-direction: column;
+        gap: var(--sp-2);
+        align-items: flex-start;
+    }
+}

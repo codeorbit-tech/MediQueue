@@ -1,0 +1,90 @@
+.admin-dashboard {
+    animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--sp-6);
+}
+
+.admin-activity-card,
+.admin-clinics-overview {
+    padding: var(--sp-6);
+}
+
+.admin-activity-card h3,
+.admin-clinics-overview h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--sp-5);
+}
+
+/* Activity */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+}
+
+.activity-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-content p {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--slate-700);
+    margin-bottom: 2px;
+}
+
+.activity-content span {
+    font-size: var(--text-xs);
+    color: var(--slate-400);
+}
+
+/* Clinics mini */
+.clinics-mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+.clinic-mini-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-3);
+    background: var(--slate-50);
+    border-radius: var(--radius-lg);
+}
+
+.clinic-mini-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--slate-800);
+    display: block;
+}
+
+.clinic-mini-city {
+    font-size: var(--text-xs);
+    color: var(--slate-500);
+}
+
+@media (max-width: 968px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}

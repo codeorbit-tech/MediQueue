@@ -1,0 +1,60 @@
+.queue-view-page {
+    animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.queue-filters {
+    display: flex;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-6);
+    flex-wrap: wrap;
+}
+
+.queue-filter-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-5);
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--slate-200);
+    background: white;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--slate-600);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.queue-filter-btn:hover {
+    border-color: var(--primary-300);
+    color: var(--primary-700);
+}
+
+.queue-filter-btn.active {
+    background: var(--primary-500);
+    border-color: var(--primary-500);
+    color: white;
+}
+
+.filter-count {
+    font-size: var(--text-xs);
+    background: rgba(0, 0, 0, .1);
+    padding: 1px 8px;
+    border-radius: var(--radius-full);
+}
+
+.queue-filter-btn.active .filter-count {
+    background: rgba(255, 255, 255, .25);
+}
+
+.queue-table-card {
+    padding: var(--sp-2);
+    overflow: hidden;
+}
+
+.queue-patient-name {
+    font-weight: 600;
+}
+
+.queue-row-active td {
+    background: var(--primary-50) !important;
+}

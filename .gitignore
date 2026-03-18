@@ -1,0 +1,9 @@
+node_modules/
+.git
+mongodb/
+mongodb-data/
+*.zip
+*.exe
+.env
+dist/
+dev-dist/
