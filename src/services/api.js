@@ -29,6 +29,7 @@ export const getClinicById = (id) => api.get(`/clinics/${id}`);
 export const createClinic = (data) => api.post('/clinics', data);
 export const updateClinic = (id, data) => api.put(`/clinics/${id}`, data);
 export const toggleClinic = (id) => api.patch(`/clinics/${id}/toggle`);
+export const toggleClinicOpen = (id) => api.patch(`/clinics/${id}/toggle-open`);
 export const deleteClinic = (id) => api.delete(`/clinics/${id}`);
 
 // Doctor API
@@ -37,6 +38,7 @@ export const getDoctorsByClinic = (clinicId) => api.get(`/doctors?clinicId=${cli
 export const getDoctorById = (id) => api.get(`/doctors/${id}`);
 export const createDoctor = (data) => api.post('/doctors', data);
 export const updateDoctor = (id, data) => api.put(`/doctors/${id}`, data);
+export const toggleDoctorAvailability = (id) => api.patch(`/doctors/${id}/toggle-availability`);
 export const deleteDoctor = (id) => api.delete(`/doctors/${id}`);
 
 // Booking API

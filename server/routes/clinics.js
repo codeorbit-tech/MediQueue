@@ -71,6 +71,23 @@ router.patch('/:id/toggle', async (req, res) => {
     }
 });
 
+// PATCH toggle clinic open/close status
+router.patch('/:id/toggle-open', async (req, res) => {
+    try {
+        const clinic = await Clinic.findById(req.params.id);
+        if (!clinic) return res.status(404).json({ message: 'Clinic not found' });
+        
+        // Ensure isOpen exists on older documents
+        const currentStatus = clinic.isOpen === undefined ? true : clinic.isOpen;
+        clinic.isOpen = !currentStatus;
+        
+        await clinic.save();
+        res.json(clinic);
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
 // DELETE clinic
 router.delete('/:id', async (req, res) => {
     try {

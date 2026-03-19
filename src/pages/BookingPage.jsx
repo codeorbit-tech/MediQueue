@@ -94,6 +94,30 @@ export default function BookingPage() {
                     <ArrowLeft size={16} /> Back to clinic
                 </button>
 
+                {/* Clinic Closed Banner */}
+                {clinic && !clinic.isOpen && (
+                    <div className="card" style={{ backgroundColor: '#fef2f2', borderLeft: '4px solid #ef4444', marginBottom: '1rem', padding: '1rem' }}>
+                        <h3 style={{ color: '#b91c1c', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            Clinic is currently closed
+                        </h3>
+                        <p style={{ color: '#7f1d1d', margin: 0 }}>
+                            You cannot book an appointment at this time. Please check back later when the clinic opens.
+                        </p>
+                    </div>
+                )}
+
+                {/* Doctor Unavailable Banner */}
+                {doctor && doctor.isAvailable === false && clinic?.isOpen && (
+                    <div className="card" style={{ backgroundColor: '#fffbeb', borderLeft: '4px solid #f59e0b', marginBottom: '1rem', padding: '1rem' }}>
+                        <h3 style={{ color: '#b45309', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            Doctor is currently unavailable
+                        </h3>
+                        <p style={{ color: '#78350f', margin: 0 }}>
+                            {doctor.name} is not taking new appointments today.
+                        </p>
+                    </div>
+                )}
+
                 {/* Booking Header */}
                 <div className="booking-header card">
                     <img src={doctor.image} alt={doctor.name} className="booking-doc-avatar" />
@@ -141,7 +165,7 @@ export default function BookingPage() {
                             <button
                                 className="btn btn-primary btn-lg booking-next"
                                 onClick={() => setStep(2)}
-                                disabled={!selectedDate}
+                                disabled={!selectedDate || (clinic && !clinic.isOpen) || (doctor && doctor.isAvailable === false)}
                             >
                                 Continue <ChevronRight size={16} />
                             </button>

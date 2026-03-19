@@ -7,6 +7,7 @@ const clinicSchema = new mongoose.Schema({
     phone: { type: String, required: true },
     workingHours: { type: String, required: true },
     active: { type: Boolean, default: true },
+    isOpen: { type: Boolean, default: true },
     rating: { type: Number, default: 4.5 },
     image: { type: String, default: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&h=400&fit=crop' },
     description: { type: String, required: true },

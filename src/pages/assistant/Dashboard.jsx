@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Users, UserPlus, CheckCircle, SkipForward, ChevronRight, Activity, Clock, Loader } from 'lucide-react';
-import { getDoctorsByClinic, getDoctorQueueToday, nextToken, skipToken, getClinicById, socket } from '../../services/api';
+import { getDoctorsByClinic, getDoctorQueueToday, nextToken, skipToken, getClinicById, toggleClinicOpen, toggleDoctorAvailability, socket } from '../../services/api';
 import './Dashboard.css';
 
 // Local formatting helpers
@@ -140,33 +140,72 @@ export default function AssistantDashboard() {
         ? formatTokenNum(doctor.name, inProgress.number)
         : formatTokenNum(doctor.name, state.currentTokenNumber);
 
+    const handleToggleClinicOpen = async () => {
+        if (!clinic) return;
+        try {
+            const res = await toggleClinicOpen(clinic._id);
+            setClinic(res.data);
+        } catch (error) {
+            console.error('Failed to toggle clinic open status', error);
+        }
+    };
+
+    const handleToggleDoctor = async () => {
+        if (!doctor) return;
+        setActionLoading(true);
+        try {
+            const res = await toggleDoctorAvailability(doctor._id);
+            setDoctor(res.data);
+            // Update the doctors array so the tab maintains the correct state
+            setDoctors(doctors.map(d => d._id === doctor._id ? res.data : d));
+        } catch (error) {
+            console.error('Error toggling doctor availability:', error);
+        } finally {
+            setActionLoading(false);
+        }
+    };
+
     return (
         <div className="assistant-dashboard">
             {/* Top Bar */}
-            <div className="dash-topbar">
+            <div className="dash-topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                     <h1 className="dash-title">Dashboard</h1>
                     <p className="dash-subtitle">{clinic?.name}</p>
                 </div>
-                <div className="dash-date">
-                    <Clock size={16} />
-                    {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <div className="dash-date">
+                        <Clock size={16} />
+                        {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+                    </div>
+                    
+                    <button 
+                        onClick={handleToggleClinicOpen}
+                        className={`btn ${clinic?.isOpen ? 'btn-success' : 'btn-danger'}`}
+                        style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+                    >
+                        <div className={`status-dot ${clinic?.isOpen ? 'status-dot-active' : ''}`} style={!clinic?.isOpen ? { background: '#fff' } : {}}></div>
+                        {clinic?.isOpen ? 'Clinic Open' : 'Clinic Closed'}
+                    </button>
                 </div>
             </div>
 
-            {/* Doctor Tabs */}
-            {doctors.length > 1 && (
-                <div className="dash-tabs" style={{ display: 'flex', gap: '8px', marginBottom: '20px', overflowX: 'auto', paddingBottom: '8px' }}>
-                    {doctors.map(d => (
-                        <button
-                            key={d._id}
-                            className={`btn ${doctor?._id === d._id ? 'btn-primary' : 'btn-secondary'}`}
-                            onClick={() => setDoctor(d)}
-                            style={{ whiteSpace: 'nowrap' }}
-                        >
-                            {d.name}
-                        </button>
-                    ))}
+            {/* Doctor Availability Toggle */}
+            {doctor && (
+                <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', padding: '1rem', background: doctor.isAvailable !== false ? '#f0fdf4' : '#fef2f2', border: doctor.isAvailable !== false ? '1px solid #bbf7d0' : '1px solid #fecaca' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <div className={`status-dot ${doctor.isAvailable !== false ? 'status-dot-active' : ''}`} style={doctor.isAvailable === false ? { background: '#ef4444', animation: 'none' } : {}}></div>
+                        <strong style={{ color: doctor.isAvailable !== false ? '#166534' : '#991b1b' }}>
+                            {doctor.name} is {doctor.isAvailable !== false ? 'Available' : 'Unavailable'} Today
+                        </strong>
+                    </div>
+                    <button 
+                        onClick={handleToggleDoctor} 
+                        className={`btn ${doctor.isAvailable !== false ? 'btn-danger' : 'btn-success'} btn-sm`}
+                        disabled={actionLoading}
+                    >
+                        Mark as {doctor.isAvailable !== false ? 'Unavailable' : 'Available'}
+                    </button>
                 </div>
             )}
 

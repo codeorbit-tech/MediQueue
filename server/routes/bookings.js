@@ -32,6 +32,18 @@ router.post('/', async (req, res) => {
             return res.status(400).json({ message: 'All fields are required' });
         }
 
+        // Check if clinic is open
+        const clinic = await mongoose.model('Clinic').findById(clinicId);
+        if (clinic && clinic.isOpen === false) {
+            return res.status(400).json({ message: 'Clinic is currently closed' });
+        }
+
+        // Check if doctor is available
+        const doctor = await mongoose.model('Doctor').findById(doctorId);
+        if (doctor && doctor.isAvailable === false) {
+            return res.status(400).json({ message: 'Doctor is currently unavailable' });
+        }
+
         // 1. Get or create today's queue for the doctor
         let queue = await TokenQueue.findOne({ doctorId, date });
 

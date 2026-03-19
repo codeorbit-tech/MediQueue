@@ -67,6 +67,9 @@ export default function ClinicDetailPage() {
                                 <span><Phone size={16} /> {clinic.phone}</span>
                                 <span><Clock size={16} /> {clinic.workingHours}</span>
                                 <span className="clinic-hero-rating"><Star size={14} fill="currentColor" /> {clinic.rating}</span>
+                                <span className={`badge ${clinic.isOpen ? 'badge-success' : 'badge-danger'}`} style={{marginLeft: 'auto'}}>
+                                    {clinic.isOpen ? 'Open Today' : 'Currently Closed'}
+                                </span>
                             </div>
                             <p className="clinic-hero-desc">{clinic.description}</p>
                         </div>
@@ -106,6 +109,11 @@ export default function ClinicDetailPage() {
                                                 <Calendar size={14} />
                                                 <span>{doc.availableDays.join(', ')}</span>
                                             </div>
+                                            <div style={{ marginTop: '0.5rem' }}>
+                                                <span className={`badge ${doc.isAvailable !== false ? 'badge-success' : 'badge-danger'}`}>
+                                                    {doc.isAvailable !== false ? 'Available Today' : 'Unavailable Today'}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -142,9 +150,15 @@ export default function ClinicDetailPage() {
 
                                     {/* Action buttons — separate per doctor */}
                                     <div className="doctor-full-actions">
-                                        <Link to={`/book/${clinic._id}/${doc._id}`} className="btn btn-primary doctor-action-btn">
-                                            Book Appointment
-                                        </Link>
+                                        {clinic.isOpen && doc.isAvailable !== false ? (
+                                            <Link to={`/book/${clinic._id}/${doc._id}`} className="btn btn-primary doctor-action-btn">
+                                                Book Appointment
+                                            </Link>
+                                        ) : (
+                                            <button className="btn btn-primary doctor-action-btn" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
+                                                {!clinic.isOpen ? 'Clinic Closed' : 'Doctor Unavailable'}
+                                            </button>
+                                        )}
                                         <Link to={`/live-token/${clinic._id}`} className="btn btn-secondary doctor-action-btn">
                                             <ExternalLink size={14} /> Live Token Screen
                                         </Link>

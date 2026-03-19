@@ -48,6 +48,23 @@ router.put('/:id', async (req, res) => {
     }
 });
 
+// PATCH toggle doctor availability
+router.patch('/:id/toggle-availability', async (req, res) => {
+    try {
+        const doctor = await Doctor.findById(req.params.id);
+        if (!doctor) return res.status(404).json({ message: 'Doctor not found' });
+        
+        // Ensure isAvailable exists on older documents fallback
+        const currentStatus = doctor.isAvailable === undefined ? true : doctor.isAvailable;
+        doctor.isAvailable = !currentStatus;
+        
+        await doctor.save();
+        res.json(doctor);
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
 // DELETE doctor
 router.delete('/:id', async (req, res) => {
     try {
