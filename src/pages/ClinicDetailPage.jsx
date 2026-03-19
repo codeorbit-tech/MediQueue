@@ -95,7 +95,22 @@ export default function ClinicDetailPage() {
                             // Find queue for this doctor
                             const ts = queues.find(q => q.doctorId._id === doc._id);
                             const waiting = ts ? ts.queue.filter(t => t.status === 'waiting').length : 0;
+                            const inProgress = ts ? ts.queue.find(t => t.status === 'in-progress') : null;
                             const isQueueActive = ts && ts.totalCount > 0;
+
+                            let tokenStr = '--';
+                            let tokenLabel = 'NOT STARTED';
+                            let isServing = false;
+
+                            if (!clinic.isOpen) {
+                                tokenLabel = 'CLINIC CLOSED';
+                            } else if (inProgress) {
+                                tokenStr = formatTokenNum(doc.name, inProgress.number);
+                                tokenLabel = 'NOW SERVING';
+                                isServing = true;
+                            } else if (ts && ts.currentTokenNumber > 0) {
+                                tokenLabel = 'DONE FOR NOW';
+                            }
 
                             return (
                                 <div key={doc._id} className="doctor-full-card card">
@@ -110,8 +125,8 @@ export default function ClinicDetailPage() {
                                                 <span>{doc.availableDays.join(', ')}</span>
                                             </div>
                                             <div style={{ marginTop: '0.5rem' }}>
-                                                <span className={`badge ${doc.isAvailable !== false ? 'badge-success' : 'badge-danger'}`}>
-                                                    {doc.isAvailable !== false ? 'Available Today' : 'Unavailable Today'}
+                                                <span className={`badge ${(doc.isAvailable !== false && clinic.isOpen) ? 'badge-success' : 'badge-danger'}`}>
+                                                    {(doc.isAvailable !== false && clinic.isOpen) ? 'Available Today' : (!clinic.isOpen ? 'Clinic Closed' : 'Unavailable Today')}
                                                 </span>
                                             </div>
                                         </div>
@@ -122,10 +137,10 @@ export default function ClinicDetailPage() {
                                         <div className="doctor-live-section">
                                             <div className="doctor-live-left">
                                                 <div className="doctor-live-badge">
-                                                    <span className="status-dot status-dot-active"></span>
-                                                    <span className="doctor-live-label">NOW SERVING</span>
+                                                    {isServing && <span className="status-dot status-dot-active"></span>}
+                                                    <span className="doctor-live-label">{tokenLabel}</span>
                                                 </div>
-                                                <span className="doctor-live-token-num">{formatTokenNum(doc.name, ts.currentTokenNumber)}</span>
+                                                <span className="doctor-live-token-num">{tokenStr}</span>
                                             </div>
                                             <div className="doctor-live-stats">
                                                 <div className="doctor-live-stat">
@@ -144,7 +159,9 @@ export default function ClinicDetailPage() {
                                         </div>
                                     ) : (
                                         <div className="doctor-live-section doctor-live-inactive">
-                                            <span className="doctor-live-inactive-text">No active queue right now</span>
+                                            <span className="doctor-live-inactive-text">
+                                                {!clinic.isOpen ? 'Clinic is currently closed' : 'No active queue right now'}
+                                            </span>
                                         </div>
                                     )}
 
