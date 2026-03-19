@@ -138,7 +138,7 @@ export default function AssistantDashboard() {
 
     const currentTokenStr = inProgress
         ? formatTokenNum(doctor.name, inProgress.number)
-        : formatTokenNum(doctor.name, state.currentTokenNumber);
+        : (state.currentTokenNumber === 0 ? 'Not Started' : 'Done for now');
 
     const handleToggleClinicOpen = async () => {
         if (!clinic) return;
@@ -189,6 +189,21 @@ export default function AssistantDashboard() {
                     </button>
                 </div>
             </div>
+
+            {/* Doctor Tabs */}
+            {doctors.length > 1 && (
+                <div className="dash-tabs" style={{ display: 'flex', gap: '8px', marginBottom: '1.5rem', overflowX: 'auto', paddingBottom: '8px' }}>
+                    {doctors.map(d => (
+                        <button
+                            key={d._id}
+                            className={`btn ${doctor?._id === d._id ? 'btn-primary' : 'btn-secondary'}`}
+                            onClick={() => setDoctor(d)}
+                        >
+                            {d.name}
+                        </button>
+                    ))}
+                </div>
+            )}
 
             {/* Doctor Availability Toggle */}
             {doctor && (
@@ -257,15 +272,19 @@ export default function AssistantDashboard() {
                         <span>Currently Serving</span>
                     </div>
                     <div className="current-token-number">{currentTokenStr}</div>
-                    {inProgress && (
+                    {inProgress ? (
                         <div className="current-patient-info">
                             <span className="current-patient-name">{inProgress.name}</span>
                             <span className="current-patient-phone">{inProgress.phone}</span>
                         </div>
+                    ) : (
+                        <div className="current-patient-info" style={{ opacity: 0.6, fontStyle: 'italic' }}>
+                            <span className="current-patient-name">No patient currently being served</span>
+                        </div>
                     )}
                     <div className="token-controls">
-                        <button className="btn btn-primary btn-lg token-next-btn" onClick={handleNext} disabled={waiting.length === 0 || actionLoading}>
-                            <ChevronRight size={18} /> {actionLoading ? 'Processing...' : 'Next Token'}
+                        <button className="btn btn-primary btn-lg token-next-btn" onClick={handleNext} disabled={(!inProgress && waiting.length === 0) || actionLoading}>
+                            <ChevronRight size={18} /> {actionLoading ? 'Processing...' : (waiting.length === 0 && inProgress ? 'Finish Token' : 'Next Token')}
                         </button>
                         <button className="btn btn-danger btn-sm" onClick={handleSkip} disabled={!inProgress || actionLoading}>
                             <SkipForward size={14} /> Skip

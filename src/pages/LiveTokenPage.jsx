@@ -130,7 +130,20 @@ export default function LiveTokenPage() {
                     {activeDoctors.map(doc => {
                         const st = queues[doc._id];
                         const waiting = st.queue.filter(t => t.status === 'waiting').length;
-                        const tokenStr = formatTokenNum(doc.name, st.currentTokenNumber);
+                        const inProgress = st.queue.find(t => t.status === 'in-progress');
+                        
+                        let tokenStr, tokenLabel;
+                        if (inProgress) {
+                            tokenStr = formatTokenNum(doc.name, inProgress.number);
+                            tokenLabel = 'NOW SERVING';
+                        } else if (st.currentTokenNumber === 0) {
+                            tokenStr = '--';
+                            tokenLabel = 'NOT STARTED';
+                        } else {
+                            tokenStr = '--';
+                            tokenLabel = 'DONE FOR NOW';
+                        }
+                        
                         const isAnimating = animatingDoc === doc._id;
 
                         return (
@@ -146,9 +159,9 @@ export default function LiveTokenPage() {
                                 </div>
 
                                 <div className="live-doc-token">
-                                    <span className="live-doc-token-label">NOW SERVING</span>
+                                    <span className="live-doc-token-label">{tokenLabel}</span>
                                     <span className="live-doc-token-number">{tokenStr}</span>
-                                    <div className="live-doc-pulse-ring"></div>
+                                    {inProgress && <div className="live-doc-pulse-ring"></div>}
                                 </div>
 
                                 <div className="live-doc-stats">

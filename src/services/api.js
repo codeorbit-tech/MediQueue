@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { io } from 'socket.io-client';
 
-const API_URL = 'https://mediqueue-yq2r.onrender.com/api';
-const SOCKET_URL = 'https://mediqueue-yq2r.onrender.com';
+const isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const API_URL = isDevelopment ? 'http://localhost:5000/api' : 'https://mediqueue-yq2r.onrender.com/api';
+const SOCKET_URL = isDevelopment ? 'http://localhost:5000' : 'https://mediqueue-yq2r.onrender.com';
 
 const api = axios.create({
     baseURL: API_URL,

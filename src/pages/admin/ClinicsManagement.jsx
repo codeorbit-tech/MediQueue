@@ -10,7 +10,7 @@ export default function ClinicsManagement() {
     const [search, setSearch] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [editingClinic, setEditingClinic] = useState(null);
-    const [form, setForm] = useState({ name: '', address: '', city: '', phone: '', workingHours: '', description: '', image: '' });
+    const [form, setForm] = useState({ name: '', address: '', city: '', phone: '', workingHours: '', description: '', imageFile: null });
     const [imagePreview, setImagePreview] = useState('');
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -46,24 +46,22 @@ export default function ClinicsManagement() {
     const handleImageChange = (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onloadend = () => {
-            setImagePreview(reader.result);
-            setForm(prev => ({ ...prev, image: reader.result }));
-        };
-        reader.readAsDataURL(file);
+        // Store the raw File object (not base64) — will be sent as FormData
+        setForm(prev => ({ ...prev, imageFile: file }));
+        // Generate a temporary local preview URL for UI only
+        setImagePreview(URL.createObjectURL(file));
     };
 
     const openAdd = () => {
         setEditingClinic(null);
-        setForm({ name: '', address: '', city: '', phone: '', workingHours: '', description: '', image: '' });
+        setForm({ name: '', address: '', city: '', phone: '', workingHours: '', description: '', imageFile: null });
         setImagePreview('');
         setShowModal(true);
     };
 
     const openEdit = (clinic) => {
         setEditingClinic(clinic);
-        setForm({ name: clinic.name, address: clinic.address, city: clinic.city, phone: clinic.phone, workingHours: clinic.workingHours, description: clinic.description || '', image: clinic.image || '' });
+        setForm({ name: clinic.name, address: clinic.address, city: clinic.city, phone: clinic.phone, workingHours: clinic.workingHours, description: clinic.description || '', imageFile: null });
         setImagePreview(clinic.image || '');
         setShowModal(true);
     };
@@ -72,12 +70,29 @@ export default function ClinicsManagement() {
         e.preventDefault();
         setSaving(true);
         try {
-            const payload = { ...form, image: form.image || DEFAULT_CLINIC_IMG };
+            // Build FormData so we can send a binary file alongside text fields
+            const formData = new FormData();
+            formData.append('name', form.name);
+            formData.append('address', form.address);
+            formData.append('city', form.city);
+            formData.append('phone', form.phone);
+            formData.append('workingHours', form.workingHours);
+            formData.append('description', form.description);
+            if (form.imageFile) {
+                // Append the raw binary File — Axios will set multipart/form-data automatically
+                formData.append('image', form.imageFile);
+            } else if (!editingClinic) {
+                // For new clinics without a file, pass the default URL as a text field
+                formData.append('image', DEFAULT_CLINIC_IMG);
+            }
+
             if (editingClinic) {
-                const res = await updateClinic(editingClinic._id, payload);
+                const res = await updateClinic(editingClinic._id, formData);
                 setClinicsList(prev => prev.map(c => c._id === editingClinic._id ? res.data : c));
             } else {
-                const res = await createClinic({ ...payload, active: true, rating: 4.0 });
+                formData.append('active', 'true');
+                formData.append('rating', '4.0');
+                const res = await createClinic(formData);
                 setClinicsList(prev => [...prev, res.data]);
             }
             setShowModal(false);
@@ -182,7 +197,7 @@ export default function ClinicsManagement() {
                                             <Upload size={14} /> Choose Photo
                                         </button>
                                         {imagePreview && (
-                                            <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setImagePreview(''); setForm(prev => ({ ...prev, image: '' })); }}>
+                                            <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setImagePreview(''); setForm(prev => ({ ...prev, imageFile: null })); }}>
                                                 Remove
                                             </button>
                                         )}

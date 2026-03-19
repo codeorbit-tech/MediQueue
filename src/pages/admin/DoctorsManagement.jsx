@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { Stethoscope, Plus, Search, Edit2, X, Calendar, Loader, Upload, User } from 'lucide-react';
-import { getAllDoctors, getAllClinics, createDoctor, updateDoctor } from '../../services/api';
+import { Stethoscope, Plus, Search, Edit2, X, Calendar, Loader, Upload, User, Trash2 } from 'lucide-react';
+import { getAllDoctors, getAllClinics, createDoctor, updateDoctor, deleteDoctor } from '../../services/api';
 import './Management.css';
 
 const SPECIALTIES = ['Cardiology', 'Dermatology', 'ENT', 'General Medicine', 'Gynecology', 'Neurology', 'Ophthalmology', 'Orthopedics', 'Pediatrics', 'Psychiatry', 'Urology'];
@@ -95,6 +95,17 @@ export default function DoctorsManagement() {
         }
     };
 
+    const handleDeleteDoctor = async (id) => {
+        if (!window.confirm('Are you certain you want to delete this doctor? This action cannot be undone.')) return;
+        try {
+            await deleteDoctor(id);
+            setDoctorsList(prev => prev.filter(d => d._id !== id));
+        } catch (error) {
+            console.error('Error deleting doctor:', error);
+            alert('Failed to delete doctor. Ensure no active queues block the deletion.');
+        }
+    };
+
     const getClinicName = (clinicIdField) => {
         if (typeof clinicIdField === 'object' && clinicIdField?.name) return clinicIdField.name;
         const c = clinics.find(cl => cl._id === clinicIdField);
@@ -151,7 +162,10 @@ export default function DoctorsManagement() {
                                         </div>
                                     </td>
                                     <td>
-                                        <button className="btn btn-ghost btn-icon" onClick={() => openEdit(doc)}><Edit2 size={16} /></button>
+                                        <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                            <button className="btn btn-ghost btn-icon" onClick={() => openEdit(doc)} title="Edit"><Edit2 size={16} /></button>
+                                            <button className="btn btn-ghost btn-icon text-danger" onClick={() => handleDeleteDoctor(doc._id)} title="Delete"><Trash2 size={16} /></button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
